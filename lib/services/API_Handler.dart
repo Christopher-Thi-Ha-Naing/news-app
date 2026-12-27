@@ -1,16 +1,31 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:news_app/models/article_model.dart';
 
 class ApiHandler {
+  // Supplied at run/build time, never committed. See "Setup & Run" in README.md.
+  static const String _apiKey = String.fromEnvironment('NEWS_API_KEY');
+
+  static Future<http.Response> _get(String url) {
+    if (_apiKey.isEmpty) {
+      const message =
+          'NEWS_API_KEY is missing. Run the app with '
+          '--dart-define-from-file=env.json (see README).';
+      debugPrint(message);
+      throw message;
+    }
+    return http.get(Uri.parse(url), headers: {'X-Api-Key': _apiKey});
+  }
+
   static Future<List<ArticleModel>> getTopTrending({String? limit}) async {
     List<ArticleModel> articles = [];
     try {
       String url =
-          "https://newsapi.org/v2/top-headlines?sources=techcrunch&apiKey=1d5a90b39a514d8c874806ee89747203";
+          "https://newsapi.org/v2/top-headlines?sources=techcrunch";
 
-      var response = await http.get(Uri.parse(url));
+      var response = await _get(url);
       var data = jsonDecode(response.body);
       List snap = [];
 
@@ -32,9 +47,9 @@ class ApiHandler {
     List<ArticleModel> articles = [];
     try {
       String url =
-          "https://newsapi.org/v2/top-headlines?country=us&category=$category&apiKey=1d5a90b39a514d8c874806ee89747203";
+          "https://newsapi.org/v2/top-headlines?country=us&category=$category";
 
-      var response = await http.get(Uri.parse(url));
+      var response = await _get(url);
       var data = jsonDecode(response.body);
       List snap = [];
 
@@ -57,9 +72,9 @@ class ApiHandler {
     List<ArticleModel> articles = [];
     try {
       String url =
-          "https://newsapi.org/v2/everything?domains=wsj.com&apiKey=1d5a90b39a514d8c874806ee89747203";
+          "https://newsapi.org/v2/everything?domains=wsj.com";
 
-      var response = await http.get(Uri.parse(url));
+      var response = await _get(url);
       var data = jsonDecode(response.body);
       List snap = [];
 

@@ -65,10 +65,12 @@ A lightweight Flutter app that displays trending and recent news articles using 
 3. Set up your NewsAPI key
  Go to https://newsapi.org
  Sign up and get your free API key.
- Add it to your API handler file (API_handler.dart)
+ Copy env.example.json to env.json and put your key in it:
+ cp env.example.json env.json
+ env.json is ignored by git, so never commit your real key.
 
 4. Run the app
- flutter run
+ flutter run --dart-define-from-file=env.json
 
 ## 🛡️ License
 This project is for educational and demonstration purposes only. Make sure to comply with NewsAPI's Terms of Use.
