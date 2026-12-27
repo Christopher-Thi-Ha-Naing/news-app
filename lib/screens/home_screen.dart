@@ -189,6 +189,10 @@ class _HomeScreenState extends State<HomeScreen> {
               if (snapshot.hasError) {
                 return const Center(child: Text("Something went wrong"));
               }
+              final articles = snapshot.data ?? [];
+              if (articles.isEmpty) {
+                return const Center(child: Text("No trending news available"));
+              }
               return SizedBox(
                 height: size.height * 0.5,
                 child: Swiper(
@@ -196,10 +200,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   autoplayDelay: 3000,
                   layout: SwiperLayout.STACK,
                   itemWidth: size.width * 0.9,
-                  itemCount: 5,
+                  itemCount: articles.length < 5 ? articles.length : 5,
                   itemBuilder: (context, index) {
                     return ChangeNotifierProvider.value(
-                      value: snapshot.data![index],
+                      value: articles[index],
 
                       child: const Toptrending(),
                     );
